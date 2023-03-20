@@ -180,11 +180,20 @@ impl P2pConnectionOutgoingState {
                 };
             }
             P2pConnectionOutgoingAction::Success(_) => {
-                let rpc_id = self.rpc_id();
-                *self = Self::Success {
-                    time: meta.time(),
+                if let Self::FinalizeSuccess {
+                    offer,
+                    answer,
                     rpc_id,
-                };
+                    ..
+                } = self
+                {
+                    *self = Self::Success {
+                        time: meta.time(),
+                        offer: offer.clone(),
+                        answer: answer.clone(),
+                        rpc_id: rpc_id.take(),
+                    };
+                }
             }
         }
     }

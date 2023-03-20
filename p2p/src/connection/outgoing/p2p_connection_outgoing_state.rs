@@ -85,6 +85,8 @@ pub enum P2pConnectionOutgoingState {
     },
     Success {
         time: redux::Timestamp,
+        offer: webrtc::Offer,
+        answer: webrtc::Answer,
         rpc_id: Option<RpcId>,
     },
 }
