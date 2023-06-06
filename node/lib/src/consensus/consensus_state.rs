@@ -7,7 +7,8 @@ use mina_p2p_messages::v2::{
 use serde::{Deserialize, Serialize};
 
 use shared::block::BlockWithHash;
-use snark::block_verify::SnarkBlockVerifyId;
+
+use crate::snark::block_verify::SnarkBlockVerifyId;
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub enum ConsensusShortRangeForkDecisionIgnoreReason {
