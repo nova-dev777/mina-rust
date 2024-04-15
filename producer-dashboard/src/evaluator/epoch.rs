@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use vrf::VrfWonSlot;
 
-use crate::{storage::locked_btreemap::LockedBTreeMap, archive::Block};
+use crate::{archive::Block, storage::locked_btreemap::LockedBTreeMap};
 
 pub type EpochStorage = LockedBTreeMap<u32, EpochData>;
 

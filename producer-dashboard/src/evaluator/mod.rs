@@ -9,8 +9,12 @@ use tokio::sync::mpsc::UnboundedReceiver;
 use tokio::task::JoinHandle;
 use vrf::{VrfEvaluationInput, VrfEvaluationOutput, VrfWonSlot};
 
-use crate::epoch::{EpochStorage, EpochData};
-use crate::ledger::Ledger;
+use crate::{
+    evaluator::epoch::{EpochData, EpochStorage},
+    node::epoch_ledgers::Ledger,
+};
+
+pub mod epoch;
 
 pub struct Evaluator {
     key: AccountSecretKey,
@@ -29,8 +33,10 @@ impl Evaluator {
             Self {
                 key,
                 storage,
-                receiver
-            }.run().await
+                receiver,
+            }
+            .run()
+            .await
         })
     }
 
@@ -39,13 +45,14 @@ impl Evaluator {
         if let Some(init) = self.receiver.recv().await {
             let (start, end) = init.bounds;
             println!("Evaluating slots: {start} - {end}");
-            println!("PWD: {}", std::env::current_dir().unwrap().display());  
+            println!("PWD: {}", std::env::current_dir().unwrap().display());
             let ledger = Ledger::load_from_file(init.ledger_path).unwrap();
             let total_currency = ledger.total_currency();
 
             let pub_key = self.key.public_key().to_string();
 
-            let delegates = ledger.gather_producer_and_delegates(&self.key.public_key().to_string());
+            let delegates =
+                ledger.gather_producer_and_delegates(&self.key.public_key().to_string());
 
             let epoch_seed = EpochSeed::from_str(&init.seed).unwrap();
 
@@ -63,7 +70,8 @@ impl Evaluator {
                         total_currency.clone(),
                     );
 
-                    if let Ok(VrfEvaluationOutput::SlotWon(won_slot)) = vrf::evaluate_vrf(vrf_input) {
+                    if let Ok(VrfEvaluationOutput::SlotWon(won_slot)) = vrf::evaluate_vrf(vrf_input)
+                    {
                         println!("Won slot: {global_slot}");
                         won_slots.insert(won_slot.global_slot, won_slot);
                         break;

@@ -1,15 +1,18 @@
+use std::{fs, io::Write, path::PathBuf, process::Command};
+
 use num_bigint::BigInt;
 use num_traits::identities::Zero;
 use num_traits::FromPrimitive;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
-use std::path::PathBuf;
 use std::str::FromStr;
 
 use crate::StakingToolError;
 
+use super::dump_current_staking_ledger;
+
 // TODO(adonagy): remove dead_code
 #[allow(dead_code)]
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct MinaBalanceStringNumber(BigInt);
 
 impl<'de> Deserialize<'de> for MinaBalanceStringNumber {
@@ -88,20 +91,26 @@ impl From<MinaBalanceStringNumber> for BigInt {
     }
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct LedgerEntry {
     pub pk: String,
     pub balance: MinaBalanceStringNumber,
     pub delegate: Option<String>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Ledger {
     inner: Vec<LedgerEntry>,
 }
 
 #[allow(dead_code)]
 impl Ledger {
+    pub fn get_from_node(epoch_number: u32) -> Self {
+        let raw = dump_current_staking_ledger(epoch_number);
+        let inner = serde_json::from_slice(raw.as_ref()).unwrap();
+        Self { inner }
+    }
+
     pub fn load_from_file(path: PathBuf) -> Result<Self, StakingToolError> {
         let f = std::fs::File::open(path)?;
 
