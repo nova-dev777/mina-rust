@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const filePath = path.join(__dirname, 'src', 'assets', 'o1js', 'o1jsWrapper.js');
+const filePath = path.join(__dirname, 'dist', 'o1js-wrapper.js');
 
 fs.readFile(filePath, 'utf8', (err, data) => {
   if (err) {
@@ -9,7 +9,6 @@ fs.readFile(filePath, 'utf8', (err, data) => {
     process.exit(1);
   }
 
-  console.log('Replacement already done.');
   const updatedContent = data.replace(
     /if\(!g\)throw Error/g,
     'if(!g)new Error'
@@ -17,7 +16,7 @@ fs.readFile(filePath, 'utf8', (err, data) => {
 
   fs.writeFile(filePath, updatedContent, 'utf8', (err) => {
     if (err) {
-      console.error('Error writing file:', err);
+      console.error('Error replacing content in file:', err);
       process.exit(1);
     }
     console.log('Replacement completed successfully.');
