@@ -99,7 +99,7 @@ ed25519-dalek = { version = "2.1.1", features = ["serde", "pem"] }
 env_logger = "0.11.6"
 etherparse = "0.17.0"
 faster-stun = "1.0.1"
-firestore = "0.44"
+firestore = "0.47"
 flate2 = "1.0.24"
 flume = { version = "0.11.1", features = ["async", "spin"] }
 fraction = { version = "=0.15.1", default-features = false, features = [
