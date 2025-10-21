@@ -204,7 +204,7 @@ smallvec = "1.10.0"
 sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "json"] }
 static_assertions = "1.1.0"
 structopt = "0.3.26"
-strum = "0.26.2"
+strum = "0.27.2"
 strum_macros = "0.26.4"
 sudo = "0.6.0"
 syn = "2.0.53"
