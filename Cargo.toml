@@ -166,7 +166,7 @@ pcap = "2.3"
 pin-project-lite = "0.2.10"
 poly-commitment = { git = "https://github.com/o1-labs/proof-systems", rev = "0b0fd5fe73964d2a3628c788e40ead819a8a806d" }
 poseidon = { path = "poseidon" }
-postcard = { version = "1.0.9", features = ["use-std"] }
+postcard = { version = "1.1.3", features = ["use-std"] }
 proc-macro2 = "1.0.95"
 prost = "0.12.4"
 prost-build = "0.14.1"
